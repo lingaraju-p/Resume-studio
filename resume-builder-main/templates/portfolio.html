@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Portfolio · ResumeStudio{% endblock %}
+
+{% block content %}
+<section id="portfolio-empty" class="empty-state" hidden>
+  <h2>No portfolio yet</h2>
+  <p>Your portfolio is built from your resume. Create your resume first and it will appear here.</p>
+  <a class="btn btn-primary" href="{{ url_for('index') }}">Start building</a>
+</section>
+
+<div id="portfolio-content" hidden>
+  <header class="pf-hero">
+    <div class="pf-avatar" id="pf-initials" aria-hidden="true"></div>
+    <div>
+      <h1 id="pf-name"></h1>
+      <p class="pf-title" id="pf-title"></p>
+      <div class="pf-links" id="pf-links"></div>
+    </div>
+  </header>
+
+  <section class="pf-block" id="pf-about-block">
+    <h2>About</h2>
+    <p class="pre" id="pf-about"></p>
+  </section>
+
+  <section class="pf-block" id="pf-skills-block">
+    <h2>Skills</h2>
+    <div class="chips" id="pf-skills"></div>
+  </section>
+
+  <section class="pf-block" id="pf-projects-block">
+    <h2>Projects</h2>
+    <div class="cards" id="pf-projects"></div>
+  </section>
+
+  <section class="pf-block" id="pf-experience-block">
+    <h2>Experience</h2>
+    <div class="timeline" id="pf-experience"></div>
+  </section>
+
+  <section class="pf-block" id="pf-education-block">
+    <h2>Education</h2>
+    <div class="timeline" id="pf-education"></div>
+  </section>
+
+  <div class="pf-actions">
+    <a class="btn btn-ghost" href="{{ url_for('index') }}">Edit resume</a>
+    <button type="button" class="btn btn-primary" id="btn-pf-print">Save as PDF</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/portfolio.js') }}"></script>
+{% endblock %}

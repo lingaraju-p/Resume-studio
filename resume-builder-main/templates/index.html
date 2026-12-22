@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Build Your Resume · ResumeStudio{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div>
+    <h1>Build a resume that stands out</h1>
+    <p>Fill in the form and watch your resume update live. Your progress is saved automatically in this browser.</p>
+  </div>
+  <div class="hero-actions">
+    <button type="button" class="btn btn-ghost" id="btn-import">Import JSON</button>
+    <button type="button" class="btn btn-ghost" id="btn-export">Export JSON</button>
+    <button type="button" class="btn btn-primary" id="btn-print">Download PDF</button>
+  </div>
+  <input type="file" id="import-file" accept="application/json" hidden>
+</section>
+
+<div class="builder">
+  <div class="form-panel">
+
+    <!-- Personal details -->
+    <section class="section">
+      <h2>Personal details</h2>
+      <div class="grid-2">
+        <label>Full name
+          <input type="text" data-scope="personal" data-field="name" placeholder="Aarav Sharma" autocomplete="name">
+        </label>
+        <label>Professional title
+          <input type="text" data-scope="personal" data-field="title" placeholder="Full-Stack Developer">
+        </label>
+        <label>Email
+          <input type="email" data-scope="personal" data-field="email" placeholder="you@example.com" autocomplete="email">
+        </label>
+        <label>Phone
+          <input type="tel" data-scope="personal" data-field="phone" placeholder="+91 98765 43210" autocomplete="tel">
+        </label>
+        <label>Location
+          <input type="text" data-scope="personal" data-field="location" placeholder="City, Country">
+        </label>
+        <label>Portfolio website
+          <input type="url" data-scope="personal" data-field="website" placeholder="https://yourname.dev">
+        </label>
+        <label>GitHub
+          <input type="url" data-scope="personal" data-field="github" placeholder="https://github.com/username">
+        </label>
+        <label>LinkedIn
+          <input type="url" data-scope="personal" data-field="linkedin" placeholder="https://linkedin.com/in/username">
+        </label>
+        <label class="span-2">Professional summary
+          <textarea rows="3" data-scope="personal" data-field="summary"
+                    placeholder="Two or three lines about what you do and what you are good at."></textarea>
+        </label>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section">
+      <h2>Experience</h2>
+      <div id="experience-list" class="entry-list"></div>
+      <button type="button" class="btn btn-add" data-action="add" data-list="experience">+ Add experience</button>
+    </section>
+
+    <!-- Projects -->
+    <section class="section">
+      <h2>Projects</h2>
+      <div id="projects-list" class="entry-list"></div>
+      <button type="button" class="btn btn-add" data-action="add" data-list="projects">+ Add project</button>
+    </section>
+
+    <!-- Education -->
+    <section class="section">
+      <h2>Education</h2>
+      <div id="education-list" class="entry-list"></div>
+      <button type="button" class="btn btn-add" data-action="add" data-list="education">+ Add education</button>
+    </section>
+
+    <!-- Skills -->
+    <section class="section">
+      <h2>Skills</h2>
+      <label>Skills (separate with commas)
+        <textarea rows="2" data-scope="skills" placeholder="Python, Flask, Docker, Git, GitHub Actions"></textarea>
+      </label>
+    </section>
+
+    <div class="form-footer">
+      <span class="save-status" id="save-status">Saved in this browser</span>
+      <button type="button" class="btn btn-danger" id="btn-reset">Clear all</button>
+    </div>
+  </div>
+
+  <!-- Live preview -->
+  <aside class="preview-panel" aria-label="Live resume preview">
+    <div class="preview-toolbar">
+      <div class="seg" role="radiogroup" aria-label="Resume template">
+        <label><input type="radio" name="template" value="modern" data-setting="template"><span>Modern</span></label>
+        <label><input type="radio" name="template" value="classic" data-setting="template"><span>Classic</span></label>
+        <label><input type="radio" name="template" value="minimal" data-setting="template"><span>Minimal</span></label>
+      </div>
+      <label class="color-pick">Accent
+        <input type="color" value="#1f4e79" data-setting="accent" aria-label="Accent color">
+      </label>
+    </div>
+    <div class="preview-scroll">
+      <article id="resume-preview" class="resume template-modern"></article>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/builder.js') }}"></script>
+{% endblock %}

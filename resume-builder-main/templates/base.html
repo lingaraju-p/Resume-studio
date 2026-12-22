@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Build a professional resume in minutes and share your online portfolio.">
+  <link rel="icon" href="data:,">
+  <title>{% block title %}ResumeStudio{% endblock %}</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-mark" aria-hidden="true">R</span>
+      <span>ResumeStudio</span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="{{ url_for('index') }}"
+         class="{{ 'active' if page == 'builder' else '' }}"
+         {% if page == 'builder' %}aria-current="page"{% endif %}>Builder</a>
+      <a href="{{ url_for('portfolio') }}"
+         class="{{ 'active' if page == 'portfolio' else '' }}"
+         {% if page == 'portfolio' %}aria-current="page"{% endif %}>Portfolio</a>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    Built with Flask · Your resume data stays in your browser ·
+    <a href="{{ url_for('health') }}">System status</a>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>
